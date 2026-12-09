@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==============================================================================
+  pom.xml (Project Object Model) - Arquivo de configuração principal do Maven.
+  Define metadados do projeto, versão do Java, dependências (bibliotecas) e
+  plugins de build e análise estática de código.
+  ==============================================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- POM pai do Spring Boot: gerencia automaticamente versões compatíveis de dezenas de bibliotecas -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/> <!-- Busca o POM pai no repositório remoto/local do Maven -->
+	</parent>
+
+	<!-- Coordenadas únicas (GAV: GroupId, ArtifactId, Version) que identificam este projeto -->
+	<groupId>com.alexandre.paymentservice</groupId>
+	<artifactId>payment-service</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>payment-service</name>
+	<description>Payment Service with Spring Boot</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+
+	<!-- Variáveis centralizadas de versões (Java, bibliotecas externas e plugins de qualidade) -->
+	<properties>
+		<java.version>25</java.version>
+		<mockito.version>5.18.0</mockito.version>
+		<springdoc.version>2.8.13</springdoc.version>
+		<modelmapper.version>3.2.5</modelmapper.version>
+
+		<!-- Versões dos plugins de análise estática (SpotBugs e PMD) -->
+		<spotbugs-maven-plugin.version>4.9.8.1</spotbugs-maven-plugin.version>
+		<spotbugs-annotations.version>4.9.8</spotbugs-annotations.version>
+		<maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
+	</properties>
+
+	<!-- Dependências (bibliotecas) utilizadas pela aplicação -->
+	<dependencies>
+		<!-- Spring Web (MVC): fornece servidor Tomcat embutido, @RestController, Jackson (JSON) etc. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- Spring Data JPA + Hibernate: permite criar entidades @Entity e interfaces JpaRepository -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- Bean Validation (Jakarta Validation / Hibernate Validator): habilita @Valid, @NotNull, @Positive -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- Banco de dados relacional H2 em memória (escopo runtime: só é necessário em execução) -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- Lombok: reduz código repetitivo gerando getters, setters, builders e construtores na compilação -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- ModelMapper: copia automaticamente campos entre Entidades (Payment) e DTOs (PaymentResponse) -->
+		<dependency>
+			<groupId>org.modelmapper</groupId>
+			<artifactId>modelmapper</artifactId>
+			<version>${modelmapper.version}</version>
+		</dependency>
+
+		<!-- SpringDoc OpenAPI: serve a interface gráfica do Swagger UI (/swagger-ui.html) -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+
+		<!-- Spring Boot Starter Test: inclui JUnit 5, Mockito, AssertJ, MockMvc e @SpringBootTest -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<!-- Plugins responsáveis por compilar, empacotar e verificar a qualidade do código -->
+	<build>
+		<plugins>
+			<!-- Empacota a aplicação como um JAR executável ("fat jar") e permite rodar com mvn spring-boot:run -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+
+			<!-- Configura o compilador Java (versão 25) e ativa o processador de anotações do Lombok -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven-compiler-plugin.version}</version>
+				<configuration>
+					<release>${java.version}</release>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+			<!-- SpotBugs: ferramenta de análise estática que inspeciona o bytecode em busca de possíveis bugs -->
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>${spotbugs-maven-plugin.version}</version>
+				<configuration>
+					<effort>Max</effort>
+					<threshold>Low</threshold>
+				</configuration>
+			</plugin>
+
+			<!-- PMD: analisador estático de código-fonte que detecta más práticas, imports não usados e code smells -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-pmd-plugin</artifactId>
+				<version>${maven-pmd-plugin.version}</version>
+				<configuration>
+					<verbose>true</verbose>
+					<!-- Faz o build falhar caso encontre violações de regras do PMD -->
+					<failOnViolation>true</failOnViolation>
+					<printFailingErrors>true</printFailingErrors>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<!-- Plugins configurados para geração de relatórios HTML de qualidade (mvn site) -->
+	<reporting>
+		<plugins>
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>${spotbugs-maven-plugin.version}</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-pmd-plugin</artifactId>
+				<version>${maven-pmd-plugin.version}</version>
+			</plugin>
+		</plugins>
+	</reporting>
+
+</project>

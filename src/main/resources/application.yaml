@@ -1,0 +1,73 @@
+# ==============================================================================
+# Arquivo principal de configuração da aplicação Spring Boot (application.yaml)
+# ==============================================================================
+spring:
+  application:
+    # Nome lógico da aplicação (exibido nos logs e usado em ferramentas de observabilidade).
+    name: payment-service
+
+  # Configuração da conexão com o banco de dados (Datasource)
+  datasource:
+    # URL JDBC do banco H2 rodando 100% em memória ("mem"), chamado "payments".
+    # Os dados existem apenas enquanto a aplicação estiver em execução.
+    url: jdbc:h2:mem:payments
+    # Classe do driver JDBC do banco H2.
+    driver-class-name: org.h2.Driver
+    # Usuário padrão para acesso ao banco H2.
+    username: sa
+    # Senha configurada para acesso ao banco H2.
+    password: password
+
+  # Console web integrado do H2 para inspecionar tabelas e rodar queries SQL no navegador
+  h2:
+    console:
+      # Habilita o painel web do H2.
+      enabled: true
+      # Caminho de acesso no navegador: http://localhost:8080/h2-console
+      path: /h2-console
+
+  # Configurações do JPA / Hibernate (ORM que mapeia classes Java <-> tabelas SQL)
+  jpa:
+    # Dialeto SQL utilizado pelo Hibernate para gerar comandos compatíveis com o H2.
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      # Estratégia de geração automática de schema (tabelas):
+      # 'update' cria/atualiza as tabelas automaticamente a partir das entidades @Entity (ex: Payment).
+      ddl-auto: update
+    # Quando true, imprime no console todas as instruções SQL executadas pelo Hibernate (ótimo para estudo!).
+    show-sql: true
+
+  # Configurações de inicialização de scripts SQL (ex: schema.sql / data.sql, se presentes)
+  sql:
+    init:
+      # Sempre executa inicialização SQL ao subir a aplicação.
+      mode: always
+      # Plataforma alvo para scripts específicos (ex: data-h2.sql).
+      platform: h2
+
+# ==============================================================================
+# Configuração de níveis de Log (TRACE < DEBUG < INFO < WARN < ERROR)
+# ==============================================================================
+logging:
+  level:
+    # Exibe logs informativos gerais do framework Spring.
+    org.springframework: INFO
+    # Exibe detalhes de serialização/desserialização JSON (Jackson) nas requisições HTTP.
+    org.springframework.http.converter.json: DEBUG
+    # Nota de estudo: o pacote do projeto é 'com.alexandre.paymentservice'; aqui está configurado
+    # como 'com.eliasnogueira.paymentservice' (provavelmente herdado do projeto base de aula).
+    com.eliasnogueira.paymentservice: DEBUG
+
+# ==============================================================================
+# Configuração da Documentação OpenAPI / Swagger UI (SpringDoc)
+# ==============================================================================
+springdoc:
+  api-docs:
+    # Desabilita a geração dinâmica de /v3/api-docs a partir das anotações do código,
+    # pois este projeto usa o arquivo estático 'src/main/resources/static/openapi.yaml'.
+    enabled: false
+  swagger-ui:
+    # Aponta o Swagger UI para ler o contrato OpenAPI estático servido em /openapi.yaml.
+    url: /openapi.yaml
+    # URL para abrir a interface interativa do Swagger no navegador: http://localhost:8080/swagger-ui.html
+    path: /swagger-ui.html
