@@ -99,10 +99,17 @@
 			<version>${springdoc.version}</version>
 		</dependency>
 
-		<!-- Spring Boot Starter Test: inclui JUnit 5, Mockito, AssertJ, MockMvc e @SpringBootTest -->
+		<!-- Spring Boot Starter Test: inclui JUnit 5, Mockito, AssertJ e @SpringBootTest -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Spring Boot Starter WebMVC Test: fornece @AutoConfigureMockMvc, @WebMvcTest e suporte de testes para Spring MVC (modularizado no Spring Boot 4) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
