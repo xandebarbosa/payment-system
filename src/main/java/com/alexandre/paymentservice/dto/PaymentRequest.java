@@ -3,11 +3,9 @@ package com.alexandre.paymentservice.dto;
 import com.alexandre.paymentservice.model.enums.PaymentSource;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
 // Nota de estudo: este import (lombok.NonNull) não está sendo usado nesta classe;
 // as validações reais dos campos abaixo usam jakarta.validation.constraints.NotNull (Bean Validation).
-import lombok.NonNull;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -38,6 +36,8 @@ import java.util.UUID;
  */
 @Builder
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class PaymentRequest {
 
     /**

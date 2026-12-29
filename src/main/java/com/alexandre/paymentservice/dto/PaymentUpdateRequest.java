@@ -2,8 +2,10 @@ package com.alexandre.paymentservice.dto;
 
 import com.alexandre.paymentservice.model.enums.PaymentStatus;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * DTO (Data Transfer Object) de ENTRADA utilizado exclusivamente para atualizar o status
@@ -27,6 +29,8 @@ import lombok.Data;
  */
 @Builder
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class PaymentUpdateRequest {
 
     /**
